@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "funasr-mlt"
+version = "0.1.0"
+description = "ONNX inference for FunASR-MLT-Nano-2512 multilingual speech recognition"
+requires-python = ">=3.9"
+dependencies = [
+    "onnxruntime>=1.15.0",
+    "transformers>=4.30.0",
+    "numpy>=1.21.0",
+    "librosa>=0.9.0",
+    "kaldi_native_fbank",
+    "soundfile",
+    "torch>=2.0.0",
+]
+
+[project.optional-dependencies]
+gpu = ["onnxruntime-gpu>=1.15.0"]
+vad = ["funasr>=1.0.0"]
+hotwords = ["pypinyin>=0.48.0"]
+streaming = ["fastapi", "uvicorn", "websockets"]
+all = ["onnxruntime-gpu>=1.15.0", "funasr>=1.0.0", "pypinyin>=0.48.0", "fastapi", "uvicorn", "websockets"]
+download = ["modelscope"]
+
+[project.scripts]
+funasr-mlt-download = "funasr_mlt.download_models:_get_args"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["funasr_mlt*"]
